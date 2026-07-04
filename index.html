@@ -52,10 +52,22 @@
         }
 
         async function sendMessage() {
-            const user = usernameInput.value.trim() || "Anonymous";
-            const msg = messageInput.value.trim();
-            if (msg !== "") {
-                messageInput.value = ""; 
+    const user = usernameInput.value.trim() || "Anonymous";
+    const msg = messageInput.value.trim();
+    if (msg !== "") {
+        messageInput.value = ""; 
+        
+        // This tries to send the message and catches any tablet database errors
+        const { data, error } = await _supabase
+            .from('new_chat_room')
+            .insert([{ username: user, text: msg }]);
+            
+        if (error) {
+            alert("⚠️ Database Error: " + error.message + "\nCode: " + error.code + "\nDetails: " + error.details);
+        }
+    }
+}
+
                 await _supabase
                     .from('new_chat_room')
                     .insert([{ username: user, text: msg }]);
